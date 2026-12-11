@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "domain": "example.com",
+      "steps": [
+        {
+          "pageContains": "/movie/",
+          "selector": "a.download-link",
+          "delayMs": 2000
+        },
+        {
+          "pageContains": "/download/",
+          "selector": "#continue-button",
+          "delayMs": 2000
+        },
+        {
+          "pageContains": "/final/",
+          "selector": ".get-video",
+          "delayMs": 2000
+        }
+      ]
+    }
+  ]
+}
