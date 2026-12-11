@@ -1,0 +1,29 @@
+{
+  "version": 1,
+
+  "textReplacements": [
+    {
+      "find": "Old Website Name",
+      "replace": "My Website"
+    },
+    {
+      "find": "Download Movie",
+      "replace": "Watch Movie"
+    },
+    {
+      "find": "Click Here",
+      "replace": "Open Now"
+    }
+  ],
+
+  "imageReplacements": [
+    {
+      "find": "https://example.com/old-logo.png",
+      "replace": "https://example.com/new-logo.png"
+    },
+    {
+      "find": "https://example.com/old-banner.jpg",
+      "replace": "https://example.com/new-banner.jpg"
+    }
+  ]
+}
