@@ -9,20 +9,6 @@
         
       ]
     },
-    {
-      "movieWebsite": "movies4u.com",
-      "navigation": [
-        { "link": 1, "domain": "gofile.com" },
-        { "link": 2, "domain": "drive.google.com" },
-        { "link": 3, "domain": "mediafire.com" }
-      ]
-    },
-    {
-      "movieWebsite": "bollyflix.com",
-      "navigation": [
-        { "link": 1, "domain": "terabox.com" },
-        { "link": 2, "domain": "gofile.com" }
-      ]
-    }
+  
   ]
 }
