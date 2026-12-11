@@ -4,11 +4,13 @@
     {
       "movieWebsite": "filmyfly.haus",
       "navigation": [
-        { "link": 1, "domain": "linkmake.in" },
-        { "link": 2, "domain": "new1.filesdl.in" }
+        { "link": 1, "domain": "filmyfly.haus" },
+        { "link": 2, "domain": "linkmake.in" },
+        { "link": 3, "domain": "new1.filesdl.in" }
+        
         
       ]
-    },
+    }
   
   ]
 }
