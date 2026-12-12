@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "movieWebsite": "filmyfly.haus",
+      "navigation": [
+        {
+          "link": 1,
+          "domain": "linkmake.in"
+        },
+        {
+          "link": 2,
+          "domain": "new1.filesdl.in"
+        }
+      ]
+    }
+  ]
+}
