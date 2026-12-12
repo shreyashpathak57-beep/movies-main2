@@ -1,10 +1,29 @@
 {
   "version": 1,
+
   "textReplacements": [
     {
       "find": "Download",
-      "replace": "MY NEW DOWNLOAD"
+      "replace": "Watch Now"
+    },
+    {
+      "find": "Download Movie",
+      "replace": "Watch Movie"
+    },
+    {
+      "find": "Click Here",
+      "replace": "Open Now"
     }
   ],
-  "imageReplacements": []
+
+  "imageReplacements": [
+    {
+      "find": "https://img.iwebp.store/images/afaa901b76bc48d57a346319423035dd384208.webp",
+      "replace": "https://www.google.com/search?client=lightning&ie=UTF-8&oe=UTF-8&q=Imeage"
+    },
+    {
+      "find": "https://example.com/old-banner.jpg",
+      "replace": "https://example.com/new-banner.jpg"
+    }
+  ]
 }
