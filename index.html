@@ -304,9 +304,237 @@
             transition: none;
         }
     }
+
+/* ===== Avengers: Doomsday opening experience (added; original styles untouched) ===== */
+.doomsday-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background:
+        radial-gradient(ellipse at 50% 48%, rgba(24, 75, 35, .42), transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, .2), #020403 72%),
+        #020403;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .7s ease, visibility .7s ease;
+    overflow: hidden;
+}
+.doomsday-gate.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.doomsday-gate::before,
+.doomsday-gate::after {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    pointer-events: none;
+}
+.doomsday-gate::before {
+    background: repeating-linear-gradient(112deg, transparent 0 70px, rgba(125,255,153,.045) 71px, transparent 73px);
+    animation: doom-rain 7s linear infinite;
+}
+.doomsday-gate::after {
+    background: radial-gradient(ellipse, transparent 35%, rgba(0,0,0,.88) 78%);
+}
+@keyframes doom-rain { to { transform: translate3d(-70px, 90px, 0); } }
+
+.doom-intro {
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    animation: doom-intro-out .8s ease 3.15s forwards;
+}
+.doom-intro-kicker {
+    color: #9cbca2;
+    font-size: .68rem;
+    letter-spacing: .48em;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: doom-kicker 1s ease .25s forwards;
+}
+.doom-intro-title {
+    color: #d9e8d9;
+    font-size: clamp(2.8rem, 12vw, 6.7rem);
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: .12em;
+    text-shadow: 0 0 12px rgba(104,255,133,.45), 0 0 55px rgba(54,190,80,.45);
+    opacity: 0;
+    transform: scale(.72);
+    animation: doom-title 2.5s cubic-bezier(.16,.8,.2,1) .35s forwards;
+}
+.doom-intro-title small {
+    display: block;
+    margin-top: 22px;
+    color: #a9b7aa;
+    font-size: clamp(.55rem, 2vw, .78rem);
+    font-weight: 500;
+    letter-spacing: .55em;
+}
+.doom-scan {
+    width: min(250px, 60vw);
+    height: 1px;
+    margin: 27px auto 0;
+    background: linear-gradient(90deg, transparent, #8aff9b, transparent);
+    box-shadow: 0 0 16px #66ff83;
+    transform: scaleX(0);
+    animation: doom-scan 1.3s ease 1s forwards;
+}
+@keyframes doom-kicker { to { opacity: .8; } }
+@keyframes doom-title {
+    0% { opacity: 0; transform: scale(.72); filter: blur(18px); }
+    45% { opacity: 1; transform: scale(1.04); filter: blur(0); }
+    75% { opacity: 1; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.02); }
+}
+@keyframes doom-scan { to { transform: scaleX(1); } }
+@keyframes doom-intro-out { to { opacity: 0; transform: scale(1.08); visibility: hidden; } }
+
+.doom-prompt {
+    position: relative;
+    z-index: 5;
+    pointer-events: auto;
+    z-index: 3;
+    width: min(430px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(24px) scale(.96);
+    animation: doom-card-in .85s cubic-bezier(.2,.8,.2,1) 3.25s forwards;
+}
+@keyframes doom-card-in { to { opacity: 1; transform: translateY(0) scale(1); } }
+.doom-poster {
+    position: relative;
+    width: min(330px, 78vw);
+    height: min(47vh, 390px);
+    min-height: 220px;
+    margin: 0 auto 22px;
+    overflow: hidden;
+    border: 1px solid rgba(176,255,190,.48);
+    border-radius: 13px;
+    background: #071009;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 18px 65px rgba(0,0,0,.8), 0 0 42px rgba(55,210,84,.2);
+}
+.doom-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: doom-poster-breathe 13s ease-in-out infinite alternate;
+}
+@keyframes doom-poster-breathe { from { transform: scale(1); } to { transform: scale(1.08); } }
+.doom-poster::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(0,0,0,.72));
+    pointer-events: none;
+}
+.doom-poster-caption {
+    position: absolute;
+    z-index: 1;
+    bottom: 13px;
+    left: 8px;
+    right: 8px;
+    color: #dce9dc;
+    font-size: .62rem;
+    letter-spacing: .32em;
+    text-shadow: 0 2px 8px #000;
+}
+.doom-heading {
+    color: #f1f5f1;
+    font-size: clamp(1.15rem, 5vw, 1.65rem);
+    font-weight: 900;
+    letter-spacing: .13em;
+    text-shadow: 0 2px 18px rgba(91,255,120,.25);
+}
+.doom-subheading {
+    margin: 8px 0 21px;
+    color: #9ba99d;
+    font-size: .7rem;
+    letter-spacing: .24em;
+}
+.doom-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+.doom-actions button {
+    position: relative;
+    z-index: 6;
+    pointer-events: auto;
+    touch-action: manipulation;
+    min-width: 132px;
+    padding: 14px 20px;
+    border-radius: 6px;
+    font-size: .78rem;
+    font-weight: 850;
+    letter-spacing: .12em;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.doom-watch {
+    color: #061007;
+    border: 1px solid #a6ffad;
+    background: linear-gradient(135deg, #d8ffe0, #66d77b);
+    box-shadow: 0 0 22px rgba(91,255,120,.25);
+}
+.doom-later {
+    color: #e4e9e4;
+    border: 1px solid rgba(255,255,255,.28);
+    background: rgba(255,255,255,.07);
+}
+.doom-actions button:active { transform: scale(.96); }
+@media (max-height: 650px) {
+    .doom-poster { height: 36vh; min-height: 170px; }
+    .doom-poster { margin-bottom: 12px; }
+    .doom-subheading { margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .doom-intro, .doom-intro-title, .doom-intro-kicker, .doom-scan,
+    .doom-prompt, .doom-poster img, .doomsday-gate::before { animation: none !important; }
+    .doom-intro { display: none; }
+    .doom-prompt { opacity: 1; transform: none; }
+}
+
 </style>
 
-</head><body><header>
+</head><body>
+<!-- ===== Avengers: Doomsday opening screen (added; existing page content unchanged) ===== -->
+<div class="doomsday-gate" id="doomsdayGate" role="dialog" aria-modal="true" aria-label="Avengers Doomsday feature">
+    <div class="doom-intro" aria-hidden="true">
+        <div class="doom-intro-kicker">MARVEL STUDIOS PRESENTS</div>
+        <div class="doom-intro-title">DOOMSDAY<small>THE WORLD WILL FALL</small></div>
+        <div class="doom-scan"></div>
+    </div>
+
+    <div class="doom-prompt">
+        <div class="doom-poster">
+            <img
+                src="https://lumiere-a.akamaihd.net/v1/images/g_movies_avengersdoomsday_final_poster_53e86aac.jpeg?region=0%2C0%2C1300%2C730"
+                alt="Official Avengers: Doomsday Doctor Doom poster"
+                fetchpriority="high">
+            <div class="doom-poster-caption">MARVEL STUDIOS • 12.18.26</div>
+        </div>
+        <div class="doom-heading">AVENGERS: DOOMSDAY</div>
+        <div class="doom-subheading">WITNESS THE ARRIVAL OF DOOM</div>
+        <div class="doom-actions">
+            <button class="doom-watch" id="doomWatchNow" type="button">▶ WATCH NOW</button>
+            <button class="doom-later" id="doomLater" type="button">LATER</button>
+        </div>
+    </div>
+</div>
+<header>
     <h1><span class="emoji">🍿🍿</span> Movies <span class="emoji">🍿🍿</span></h1>
     <p>Select a category</p>
 </header><div class="grid-container"><!-- Block 1 -->
@@ -361,5 +589,42 @@
             }, 1700);
         });
     });
-</script></body>
+</script>
+<script>
+/* ===== Doomsday opening-screen controls ===== */
+(function () {
+    // IMPORTANT: Replace this value with your exact Avengers: Doomsday destination link.
+    const DOOMSDAY_WATCH_URL = "PASTE_YOUR_DOOMSDAY_LINK_HERE";
+
+    const gate = document.getElementById("doomsdayGate");
+    const laterButton = document.getElementById("doomLater");
+    const watchButton = document.getElementById("doomWatchNow");
+
+    if (!gate || !laterButton || !watchButton) return;
+
+    // Close the intro and reveal the original page without reloading it.
+    laterButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        gate.classList.add("is-hidden");
+        window.setTimeout(function () {
+            if (gate.parentNode) gate.parentNode.removeChild(gate);
+        }, 750);
+    });
+
+    // Also support touch interaction reliably on mobile browsers.
+    watchButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const destination = DOOMSDAY_WATCH_URL.trim();
+        if (!destination || destination === "https://gfs204n138.userstorage.mega.co.nz/dl/qpvaSxSlvMXOxwJXfpzSEgGVdJSPt7jrvcQU88Ianu4z0dVtAMLzOpXH_5O0DFu-mrMbJu7hzlQ0-SG1nb4nwTTwLk1SbyMDzllrl5wa9cYeB8dWf5p-OwedN6TsCefLOKOetk4C5mdUmn_gDpsTMFe7d-OPow/Avengers.Doomsday.2026.1080p.English.KMMOVIES.COM.mkv") {
+            alert("Add your Avengers: Doomsday link in the DOOMSDAY_WATCH_URL line first.");
+            return;
+        }
+        window.location.assign(destination);
+    });
+})();
+</script>
+
+</body>
 </html>
