@@ -345,7 +345,21 @@
     <div class="block-desc">Key Required</div>
 </div>
 
+</div><!-- Screen Animation Interstitial --><div class="animation-overlay" id="animationOverlay">
+    <div class="premium-text">DevilLux</div>
+</div><script>
+    document.querySelectorAll('.media-block').forEach(block => {
+        block.addEventListener('click', function() {
+            const stage1 = this.getAttribute('data-secure');
+            const targetUrl = atob(atob(stage1));
+            const overlay = document.getElementById('animationOverlay');
 
-        
+            overlay.classList.add('active');
+
+            setTimeout(() => {
+                window.location.href = targetUrl;
+            }, 1700);
+        });
+    });
 </script></body>
 </html>
